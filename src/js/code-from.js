@@ -266,15 +266,17 @@ class CodeFrom {
      * @param {string} codeText - Código a mostrar dentro del bloque `<pre>`.
      * @returns {HTMLDivElement} Contenedor con la estructura del depurador.
      */
-    buildDebugger = (title, codeText) => {
-
+    buildDebugger = (title, codeText, options={}) => {
+        const { initialState = false } = options;   
+console.log("initialState", initialState);
         const container = this.createEl("div", {
             classes: this.CLASSES.container,
             styles: this.STYLES.container
         });
         const details = this.createEl("details", {
             classes: this.CLASSES.details,
-            styles: this.STYLES.details
+            styles: this.STYLES.details,
+            attrs: (initialState && initialState.toLowerCase() === "open") ? { open: initialState } : {}
         });
         const summary = this.createEl("summary", {
             classes: this.CLASSES.summary,
@@ -324,7 +326,7 @@ class CodeFrom {
             return null;
         }
 
-        const { codeFrom, title = "Código", outerElement } =
+        const { codeFrom, title = "Código", outerElement, initialState=false } =
             element.dataset;
         const id = codeFrom?.trim();
 
@@ -352,7 +354,8 @@ class CodeFrom {
             element,
             node: this.buildDebugger(
                 title.trim() || "Código",
-                this.buildCodeText(source, this.toBoolean(outerElement))
+                this.buildCodeText(source, this.toBoolean(outerElement)),
+                { initialState } 
             )
         };
     };

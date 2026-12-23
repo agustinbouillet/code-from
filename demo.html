@@ -13,10 +13,14 @@
             <p>hola mundo</p>
         </div>
     </div>
-    <div data-code-from="code_2" data-outer-element="false" data-title="Código de ejemplo"></div>
+    <div 
+        data-code-from="code_2" 
+        data-initial-state="close" 
+        data-outer-element="false" 
+        data-title="Código de ejemplo"></div>
     <script src="./src/js/code-from.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", (new CodeFrom).render());
+ document.addEventListener("DOMContentLoaded", new CodeFrom(document).render());
     </script>
 </body>
 
